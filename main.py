@@ -130,6 +130,90 @@ def view_members():
             f"{member[0]} | {member[1]} | {member[2]} | {member[3]} | {member[4]}"
         )
 
+def gym_summary():
+
+    print("\nGYM SUMMARY\n")
+
+    cursor.execute(
+        """
+        SELECT fee, status
+        FROM members
+        """
+    )
+
+    rows = cursor.fetchall()
+
+    if len(rows) == 0:
+
+        print(
+            "No members found"
+        )
+
+        return
+
+    active = 0
+    inactive = 0
+    total_fee = 0
+
+    for row in rows:
+
+        total_fee += row[0]
+
+        if row[1] == "Active":
+
+            active += 1
+
+        else:
+
+            inactive += 1
+
+    print(
+        f"Total Members: {len(rows)}"
+    )
+
+    print(
+        f"Active Members: {active}"
+    )
+
+    print(
+        f"Inactive Members: {inactive}"
+    )
+
+    print(
+        f"Total Membership Fee: {total_fee}"
+    )
+
+def search_member():
+
+    member = get_text(
+        "\nEnter member name: "
+    )
+
+    cursor.execute(
+        """
+        SELECT *
+        FROM members
+        WHERE TRIM(LOWER(name)) = TRIM(LOWER(?))
+        """,
+        (
+            member,
+        )
+    )
+
+    result = cursor.fetchone()
+
+    if result:
+
+        print(
+            f"\n{result[1]} | {result[2]} | Fee: {result[3]} | {result[4]}"
+        )
+
+    else:
+
+        print(
+            "\nMember not found"
+        )
+
 while True:
 
     print(
@@ -144,6 +228,14 @@ while True:
         "2 - View Members"
     )
 
+    print(
+        "3 - Gym Summary"
+    )
+
+    print(
+        "4 - Search Member"
+    )
+
     choice = input(
         "\nEnter choice: "
     )
@@ -156,6 +248,14 @@ while True:
 
         view_members()
 
+    elif choice == "3":
+
+        gym_summary()
+
+    elif choice == "4":
+
+        search_member()
+    
     else:
 
         print(
