@@ -295,6 +295,40 @@ def renew_membership():
         "\nMembership renewed"
     )
 
+def active_members():
+
+    print("\nACTIVE MEMBERS\n")
+
+    cursor.execute(
+        """
+        SELECT
+        name,
+        plan
+        FROM members
+        WHERE status = 'Active'
+        """
+    )
+
+    members = cursor.fetchall()
+
+    if len(members) == 0:
+
+        print(
+            "No active members"
+        )
+
+        return
+
+    print(
+        "Name | Plan"
+    )
+
+    for member in members:
+
+        print(
+            f"{member[0]} | {member[1]}"
+        )
+
 while True:
 
     print(
@@ -325,6 +359,14 @@ while True:
         "6 - Renew Membership"
     )
 
+    print(
+        "7 - Active Members Report"
+    )
+
+    print(
+        "8 - Exit"
+    )
+
     choice = input(
         "\nEnter choice: "
     )
@@ -352,6 +394,18 @@ while True:
     elif choice == "6":
 
         renew_membership()
+    
+    elif choice == "7":
+
+        active_members()
+
+    elif choice == "8":
+          
+       print(
+        "\nGoodbye"
+       )
+
+       break
     
     else:
 
