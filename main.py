@@ -214,6 +214,87 @@ def search_member():
             "\nMember not found"
         )
 
+def delete_member():
+
+    member = get_text(
+        "\nEnter member name: "
+    )
+
+    cursor.execute(
+        """
+        DELETE FROM members
+        WHERE TRIM(LOWER(name)) = TRIM(LOWER(?))
+        """,
+        (
+            member,
+        )
+    )
+
+    connection.commit()
+
+    if cursor.rowcount > 0:
+
+        print(
+            "\nMember deleted"
+        )
+
+    else:
+
+        print(
+            "\nMember not found"
+        )
+
+def renew_membership():
+
+    member = get_text(
+        "\nEnter member name: "
+    )
+
+    cursor.execute(
+        """
+        SELECT *
+        FROM members
+        WHERE TRIM(LOWER(name)) = TRIM(LOWER(?))
+        """,
+        (
+            member,
+        )
+    )
+
+    result = cursor.fetchone()
+
+    if result is None:
+
+        print(
+            "\nMember not found"
+        )
+
+        return
+
+    fee = get_number(
+        "Enter new membership fee: "
+    )
+
+    cursor.execute(
+        """
+        UPDATE members
+        SET fee = ?,
+            status = ?
+        WHERE TRIM(LOWER(name)) = TRIM(LOWER(?))
+        """,
+        (
+            fee,
+            "Active",
+            member
+        )
+    )
+
+    connection.commit()
+
+    print(
+        "\nMembership renewed"
+    )
+
 while True:
 
     print(
@@ -236,6 +317,14 @@ while True:
         "4 - Search Member"
     )
 
+    print(
+        "5 - Delete Member"
+    )
+
+    print(
+        "6 - Renew Membership"
+    )
+
     choice = input(
         "\nEnter choice: "
     )
@@ -255,6 +344,14 @@ while True:
     elif choice == "4":
 
         search_member()
+    
+    elif choice == "5":
+
+        delete_member()
+
+    elif choice == "6":
+
+        renew_membership()
     
     else:
 
